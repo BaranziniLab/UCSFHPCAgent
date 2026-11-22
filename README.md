@@ -1,41 +1,37 @@
 # UCSFHPCAgent
 
-MCP helper for UCSF CHPC/SLURM job planning, queue inspection, module discovery, and guarded remote command/file-transfer workflows.
+Retired. This extension no longer runs cluster commands and only reports that it is retired. Remove it.
 
-This repository is a BioRouter `.brxt` extension following the same root-manifest, Python-package, and bundled-skill convention used by `SPOKEAgent` and `UCSFOMOPAgent`.
+Current version: **0.2.0**
+
+> **Retired.** UCSFHPCAgent was retired on 2026-11-22 and no longer calls any service. Why: It ran remote commands without the secret guard. The Developer extension is the one command runner and carries the guard. Use instead: Use the Developer extension with the ucsf-hpc skill.
+
+This is the final release of a retired Biorouter extension. It replaces every
+earlier tool with one, `ucsfhpc_status`, which shows the notice above. It holds no
+credentials, reads no setting and calls no service. Remove the extension in
+Biorouter once you no longer need the notice.
 
 ## Tools
 
-- `get_ucsfhpcagent_status`: show configured environment, API targets, and local command availability without revealing secrets.
-- `list_ucsfhpcagent_api_targets`: list named external API bases.
-- `call_ucsfhpcagent_api`: call a guarded API endpoint; write-capable HTTP methods require `allow_mutation=true`.
-- `plan_ucsfhpcagent_command`: inspect whether a local command is allowlisted and what approval is needed.
-- `run_ucsfhpcagent_command`: run an allowlisted command without shell expansion after explicit `allow_execute=true` approval.
-- `summarize_ucsfhpcagent_resource`: summarize a JSON payload or export while preserving provenance fields.
+- `ucsfhpc_status`: shows why UCSFHPCAgent was retired and what to use instead. It calls no service.
 
-## Configuration
+## Bundled skills
 
-| Variable | Required | Secret | Purpose |
-|---|---:|---:|---|
-| `UCSF_HPC_HOST` | false | false | UCSF HPC login host or SSH alias |
-| `UCSF_HPC_LOG_LEVEL` | false | false | Logging level |
+Every skill an earlier release bundled is kept, and each now says where its content
+moved. An update never deletes a file an earlier version installed, so keeping the
+paths is what replaces the old instructions.
 
-
-## Build
+## Develop and release
 
 ```bash
 uv sync
-scripts/build_brxt.sh
+uv run python -m unittest discover -s tests -v
+uv run python scripts/build_brxt.py
 ```
 
-The bundle is written to `dist/ucsfhpcagent.brxt`.
-
-## Install in BioRouter
-
-```bash
-biorouter extension install dist/ucsfhpcagent.brxt
-```
+Do not edit `src/ucsfhpcagent/_kit/` or `tests/kit_testing/`: they are vendored from the BRXT
+adapter kit in the Biorouter repository (`scripts/brxt-adapter-kit/`).
 
 ## License
 
-Apache-2.0. See `LICENSE`.
+Apache-2.0. See `LICENSE` and `NOTICE`.

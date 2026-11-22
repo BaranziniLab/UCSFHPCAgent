@@ -1,0 +1,14 @@
+{
+  "kit_spec": 1,
+  "service": "ucsfhpc",
+  "service_title": "UCSF HPC",
+  "kind": "tombstone",
+  "notice": {
+    "status": "retired",
+    "date": "2026-11-22",
+    "reason": "It ran remote commands without the secret guard. The Developer extension is the one command runner and carries the guard.",
+    "use_instead": "Use the Developer extension with the ucsf-hpc skill."
+  },
+  "id": "ucsfhpcagent",
+  "display_name": "UCSFHPCAgent"
+}

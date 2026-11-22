@@ -1,34 +1,17 @@
 {
   "name": "ucsfhpcagent",
   "display_name": "UCSFHPCAgent",
-  "description": "MCP helper for UCSF CHPC/SLURM job planning, queue inspection, module discovery, and guarded remote command/file-transfer workflows.",
-  "version": "0.1.0",
+  "description": "Retired. This extension no longer runs cluster commands and only reports that it is retired. Remove it.",
+  "version": "0.2.0",
   "entry_point": "ucsfhpcagent",
   "repository": "https://github.com/BaranziniLab/UCSFHPCAgent",
   "license": "Apache-2.0",
-  "tools_count": 6,
-  "env_vars": [
-    {
-      "key": "UCSF_HPC_HOST",
-      "required": false,
-      "auto_propagate": true,
-      "default": "c4.ucsf.edu",
-      "description": "UCSF HPC login host or SSH alias",
-      "secret": false
-    },
-    {
-      "key": "UCSF_HPC_LOG_LEVEL",
-      "required": false,
-      "auto_propagate": true,
-      "default": "INFO",
-      "description": "Logging level",
-      "secret": false
-    }
-  ],
+  "tools_count": 1,
+  "env_vars": [],
   "skills": [
     {
       "name": "ucsf-hpc-compute",
-      "description": "Use UCSFHPCAgent for UCSF HPC/SLURM workflows, provenance, and guarded tool/API access."
+      "description": "Moved: use ucsf-hpc instead."
     }
   ]
 }

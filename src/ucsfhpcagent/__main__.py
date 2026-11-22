@@ -1,4 +1,4 @@
-from ucsfhpcagent.cli import main
+from ucsfhpcagent.server import main
 
 if __name__ == "__main__":
     main()
