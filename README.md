@@ -1,10 +1,12 @@
-# UCSFHPCAgent
+# UCSF HPC
+
+A Biorouter extension for the UCSF high-performance computing cluster.
 
 Retired. This extension no longer runs cluster commands and only reports that it is retired. Remove it.
 
 Current version: **0.2.0**
 
-> **Retired.** UCSFHPCAgent was retired on 2026-11-22 and no longer calls any service. Why: It ran remote commands without the secret guard. The Developer extension is the one command runner and carries the guard. Use instead: Use the Developer extension with the ucsf-hpc skill.
+> **Retired.** UCSF HPC was retired on 2026-11-22 and no longer calls any service. Why: It ran remote commands without the secret guard. The Developer extension is the one command runner and carries the guard. Use instead: Use the Developer extension with the ucsf-hpc skill.
 
 This is the final release of a retired Biorouter extension. It replaces every
 earlier tool with one, `ucsfhpc_status`, which shows the notice above. It holds no
@@ -13,7 +15,7 @@ Biorouter once you no longer need the notice.
 
 ## Tools
 
-- `ucsfhpc_status`: shows why UCSFHPCAgent was retired and what to use instead. It calls no service.
+- `ucsfhpc_status`: shows why UCSF HPC was retired and what to use instead. It calls no service.
 
 ## Bundled skills
 
